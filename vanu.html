@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanathi Matrimony</title>
+<style>
+/* Basic styling */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0; 
+  padding: 0;
+  background-color: #f8f8f8;
+  background-image:url("https://tse4.mm.bing.net/th/id/OIP.RmXBVzsXR28HnjohXPCNuQHaDR?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3"); 
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+header {
+  background-color: #a00000;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+}
+nav {
+  background: #ffcccc;
+  padding: 10px;
+  text-align: center;
+}
+nav a {
+  text-decoration: none;
+  margin: 10px;
+  padding: 8px 15px;
+  color: #a00000;
+  font-weight: bold;
+}
+nav a:hover {
+  background-color: #a00000;
+  color: white;
+  border-radius: 20px;
+}
+
+/* Section styling */
+section {
+  padding: 20px;
+  display: none;
+}
+.active { display: block; }
+
+/* Form styling */
+form {
+  background: white;
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+button {
+  background-color: #a00000;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover { background: #800000; }
+
+/* Profile cards */
+.profile-card {
+  background: white;
+  display: inline-block;
+  width: 220px;
+  margin: 10px;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.profile-card img {
+  width: 100%;
+  height: 180px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #a00000;
+  color: white;
+  text-align: center;
+  padding: 10px 0;
+}
+.success-message {
+  text-align: center;
+  color: green;
+  font-weight: bold;
+}
+.logout-btn {
+  background: #a00000;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  float: right;
+  cursor: pointer;
+}
+.logout-btn:hover {
+  background: #800000;
+}
+
+/* Demo payment popup */
+#paymentPopup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+.popup-content {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  width: 300px;
+}
+.popup-content h3 { color: #a00000; }
+.popup-content button {
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Vanathi Matrimony</h1>
+  <img src="https://thvnext.bing.com/th/id/OIP.UEYUskznHoL2sRn_KLnhNQHaHK?w=210&h=203&c=7&r=0&o=7&cb=12&dpr=1.3&pid=1.7&rm=3" height="40">
+  <p>Find Your Perfect Life Partner</p>
+</header>
+
+<nav>
+  <a href="#" onclick="showSection('home')">Home</a>
+  <a href="#" onclick="showSection('register')">Register</a>
+  <a href="#" onclick="showSection('login')">Login</a>
+  <a href="#" onclick="showSection('browse')">Browse</a>
+  <a href="#" onclick="showSection('payment')">Payment</a>
+  <a href="#" onclick="showSection('contact')">Contact</a>
+  <a href="#" onclick="showSection('adminLogin')">Admin</a>
+</nav>
+
+<!-- Home -->
+<section id="home" class="active">
+  <center>
+  <h2>Welcome to Vanathi Matrimony</h2>
+  <p><b>Connecting hearts and building families. Register now and find your perfect match!</b></p>
+  </center>
+</section>
+
+<!-- Register -->
+<section id="register">
+<center>
+  <h2>Register</h2>
+  <form id="registerForm">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="number" id="age" placeholder="Age" required>
+    <select id="religion" required>
+      <option value="">Select Religion</option>
+      <option>Hindu</option>
+      <option>Christian</option>
+      <option>Muslim</option>
+    </select>
+    <input type="text" id="caste" placeholder="Caste" required>
+    <input type="text" id="occupation" placeholder="Occupation" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <label>Upload Profile Photo:</label>
+    <input type="file" id="photo" accept="image/*" required>
+    <button type="submit">Register</button>
+  </form>
+  <p id="successMsg" class="success-message" style="display:none;">Your registration has been successful!</p>
+</center>
+</section>
+
+<!-- Login -->
+<section id="login">
+<center>
+  <h2>Login</h2>
+  <form id="loginForm">
+    <input type="email" id="loginEmail" placeholder="Email" required>
+    <input type="password" id="loginPassword" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+</center>
+</section>
+
+<!-- Browse -->
+<section id="browse">
+<center>
+  <h2>Browse Profiles</h2>
+  <div id="profilesContainer"></div>
+</center>
+</section>
+
+<!-- Payment -->
+<section id="payment">
+<center>
+  <h2>Premium Membership</h2>
+  <form id="paymentForm">
+    <label>Select Plan:</label>
+    <select id="plan">
+      <option value="Basic - ₹499/month">Basic - ₹499/month</option>
+      <option value="Premium - ₹999/month">Premium - ₹999/month</option>
+      <option value="Elite - ₹1999/month">Elite - ₹1999/month</option>
+</center>
+    </select>
+
+    <label>Payment Mode:</label>
+    <select id="payMode">
+      <option>Credit Card</option>
+      <option>Debit Card</option>
+      <option>UPI</option>
+      <option>Net Banking</option>
+    </select>
+
+    <button type="submit">Proceed to Pay</button>
+  </form>
+</section>
+
+<!-- Demo Payment Popup -->
+<div id="paymentPopup">
+  <div class="popup-content">
+    <h3>Processing Payment...</h3>
+    <p>Please wait while we complete your transaction.</p>
+  </div>
+</div>
+
+<!-- Contact -->
+<section id="contact">
+<center>
+  <h2>Contact Us</h2>
+  <p>Email: support@vanathimatrimony.com</p>
+  <p>Phone: +91 9677783393</p>
+  <p>Address: Door No. 381, ,Usilampatti,Madurai,Tamilnadu - 625535</p>
+</center>
+</section>
+
+<!-- Admin Login -->
+<section id="adminLogin">
+<center>
+  <h2>Admin Login</h2>
+  <form id="adminLoginForm">
+    <input type="text" id="adminUsername" placeholder="Admin Username" required>
+    <input type="password" id="adminPassword" placeholder="Admin Password" required>
+    <button type="submit">Login</button>
+  </form>
+  <p id="adminLoginError" style="color:red; text-align:center; display:none;">Invalid credentials. Try again!</p>
+</center>
+</section>
+
+<!-- Admin Panel -->
+<section id="adminPanel">
+  <h2>Admin Panel - Registered Members</h2>
+  <button class="logout-btn" onclick="adminLogout()">Logout</button>
+  <div id="adminProfiles"></div>
+</section>
+
+<footer id="mainFooter">
+  <p>© 2025 Vanathi Matrimony | All Rights Reserved</p>
+</footer>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  // Show or hide footer based on page
+  const footer = document.getElementById('mainFooter');
+  footer.style.display = (id === 'home') ? 'block' : 'none';
+
+  if (id === 'browse') displayProfiles();
+  if (id === 'adminPanel') displayAdminProfiles();
+}
+
+// Handle Registration
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const file = document.getElementById('photo').files[0];
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    const user = {
+      name: document.getElementById('name').value,
+      age: document.getElementById('age').value,
+      religion: document.getElementById('religion').value,
+      caste: document.getElementById('caste').value,
+      occupation: document.getElementById('occupation').value,
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value,
+      photo: reader.result
+    };
+
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+    users.push(user);
+    localStorage.setItem('users', JSON.stringify(users));
+
+    document.getElementById('registerForm').reset();
+    document.getElementById('successMsg').style.display = 'block';
+    setTimeout(() => document.getElementById('successMsg').style.display = 'none', 3000);
+  };
+
+  if (file) reader.readAsDataURL(file);
+});
+
+// Display profiles in Browse section
+function displayProfiles() {
+  const container = document.getElementById('profilesContainer');
+  container.innerHTML = '';
+  const users = JSON.parse(localStorage.getItem('users')) || [];
+
+  if (users.length === 0) {
+    container.innerHTML = "<p>No profiles available yet.</p>";
+    return;
+  }
+
+  users.forEach(u => {
+    const card = document.createElement('div');
+    card.classList.add('profile-card');
+    card.innerHTML = `
+      <img src="${u.photo}" alt="profile">
+      <h3>${u.name}, ${u.age}</h3>
+      <p>${u.occupation} | ${u.religion} | ${u.caste}</p>
+      <button>Contact</button>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// Display profiles in Admin section
+function displayAdminProfiles() {
+  const adminDiv = document.getElementById('adminProfiles');
+  adminDiv.innerHTML = '';
+  const users = JSON.parse(localStorage.getItem('users')) || [];
+
+  if (users.length === 0) {
+    adminDiv.innerHTML = "<p>No members registered yet.</p>";
+    return;
+  }
+
+  users.forEach((u, index) => {
+    const card = document.createElement('div');
+    card.classList.add('profile-card');
+    card.innerHTML = `
+      <img src="${u.photo}" alt="profile">
+      <h3>${index + 1}. ${u.name}</h3>
+      <p>Age: ${u.age}</p>
+      <p>Religion: ${u.religion}</p>
+      <p>Caste: ${u.caste}</p>
+      <p>Occupation: ${u.occupation}</p>
+      <p>Email: ${u.email}</p>
+    `;
+    adminDiv.appendChild(card);
+  });
+}
+
+/* Admin Login Logic */
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "admin123";
+
+document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const username = document.getElementById('adminUsername').value;
+  const password = document.getElementById('adminPassword').value;
+
+  if (username === ADMIN_USER && password === ADMIN_PASS) {
+    localStorage.setItem('adminLoggedIn', 'true');
+    document.getElementById('adminLoginError').style.display = 'none';
+    showSection('adminPanel');
+  } else {
+    document.getElementById('adminLoginError').style.display = 'block';
+  }
+});
+
+// Admin Logout
+function adminLogout() {
+  localStorage.removeItem('adminLoggedIn');
+  showSection('adminLogin');
+}
+
+/* Demo Payment Mode */
+document.getElementById('paymentForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const plan = document.getElementById('plan').value;
+  const payMode = document.getElementById('payMode').value;
+
+  const popup = document.getElementById('paymentPopup');
+  popup.style.display = 'flex';
+
+  // Simulate payment delay
+  setTimeout(() => {
+    popup.innerHTML = `
+      <div class="popup-content">
+        <h3>Payment Successful ✅</h3>
+        <p>You have successfully purchased the <b>${plan}</b> plan using <b>${payMode}</b>.</p>
+        <button onclick="closePaymentPopup()">OK</button>
+      </div>
+    `;
+  }, 2000);
+});
+
+function closePaymentPopup() {
+  const popup = document.getElementById('paymentPopup');
+  popup.style.display = 'none';
+  showSection('home');
+}
+</script>
+</body>
+</html>
